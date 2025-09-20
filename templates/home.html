@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1 class="fade-in">Welcome to HelpDesk</h1>
+    <p class="fade-in delay">Your one-stop solution for managing IT service requests.</p>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features" style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 40px;">
+    <a href="{{ url_for('raise_ticket') }}" class="card slide-up">
+      <h3>🚀 Raise Tickets</h3>
+      <p>Easily create tickets for your IT issues.</p>
+    </a>
+    <a href="{{ url_for('dashboard') }}" class="card slide-up delay">
+      <h3>📊 Track Status</h3>
+      <p>Monitor your ticket status in real time.</p>
+    </a>
+    <a href="{{ url_for('about') }}" class="card slide-up delay2">
+      <h3>⚡ Quick Support</h3>
+      <p>Coming Soon</p>
+    </a>
+  </div>
+{% endblock %}

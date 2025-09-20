@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ticket #{{ ticket.id }} - {{ ticket.title }}</h2>
+<p><strong>Status:</strong> {{ ticket.status }}</p>
+<p><strong>Description:</strong> {{ ticket.description }}</p>
+<p><strong>Category:</strong> {{ ticket.category }}</p>
+<p><strong>Priority:</strong> {{ ticket.priority }}</p>
+
+{% if ticket.attachment %}
+<p><strong>Attachment:</strong> <a href="{{ url_for('uploaded_file', filename=ticket.attachment) }}">Download</a></p>
+{% endif %}
+
+{% if user.is_admin %}
+<form method="post" class="form-card">
+  <h3>Admin Actions</h3>
+  <label>Assign To</label>
+  <select name="assigned_to">
+    {% for a in admins %}
+      <option value="{{ a.id }}">{{ a.name }} ({{ a.email }})</option>
+    {% endfor %}
+  </select>
+  <button type="submit" name="action" value="assign">Assign</button>
+  
+  <label>Status</label>
+  <select name="status">
+    <option>Open</option>
+    <option>In Progress</option>
+    <option>Closed</option>
+  </select>
+  <button type="submit" name="action" value="status">Update Status</button>
+</form>
+{% endif %}
+{% endblock %}
